@@ -2,6 +2,7 @@
   "name": "conversor-programa-educativo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Front-end e API para consulta das especialidades do plano antigo.",
   "main": "backend/server.js",
   "scripts": {

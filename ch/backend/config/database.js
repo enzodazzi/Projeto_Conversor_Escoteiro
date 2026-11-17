@@ -1,18 +1,17 @@
-const mongoose = require("mongoose");
+import { MongoClient } from 'mongodb';
 
-async function connectDatabase() {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) {
-    throw new Error("MONGODB_URI não foi definida. Configure a variável no arquivo .env.");
-  }
+export default async function conectarAoBanco(MONGODB_URI) {
+    let mongoClient;
 
-  await mongoose.connect(uri, {
-    dbName: process.env.MONGODB_DB || "especialidades",
-    serverSelectionTimeoutMS: 10000
-  });
+    try {
+        mongoClient = new MongoClient(MONGODB_URI);
+        console.log('Conectando ao cluster do banco de dados...');
+        await mongoClient.connect();
+        console.log('Conectado ao MongoDB Atlas com sucesso!');
 
-  console.log(`MongoDB conectado: ${mongoose.connection.name}`);
-  return mongoose.connection;
+        return mongoClient;
+    } catch (erro) {
+        console.error('Falha na conexão com o banco!', erro);
+        process.exit();
+    }
 }
-
-module.exports = connectDatabase;

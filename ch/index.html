@@ -8,15 +8,81 @@
     <title>Conversor do Programa Educativo · UEB 2026</title>
     <link rel="stylesheet" href="styles/global.css" />
     <link rel="stylesheet" href="styles/dados.css" />
-    <script src="data.js" defer></script><script src="pages/shared.js" defer></script><script src="app.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="pages/shared.js" defer></script>
+    <script src="app.js" defer></script>
   </head>
   <body data-page="dados">
-    <header class="site-header"><div class="header-inner"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="3"/><path d="M16 8.5v17.8M9 12h14M11 22.5c-4.4-.8-7.2-4-7.2-8.2l4.6 3.2m12.6 5c4.4-.8 7.2-4 7.2-8.2l-4.6 3.2"/></svg></div><div class="brand-title">Conversor do Programa Educativo</div><span class="edition">UEB 2026</span></div></header>
-    <main class="page-shell"><nav class="stepper" aria-label="Progresso da conversão" id="stepper"></nav>
-      <section id="screen" aria-live="polite"><article class="panel page-dados"><div class="card-heading"><span class="heading-icon">♟</span><div><span class="eyebrow">ETAPA 1</span><h1>Inserção manual</h1><p>Informe os dados básicos do jovem para iniciar a conversão.</p></div></div>
-        <div class="entry-options"><button class="entry-card selected" id="manual-button"><span class="entry-icon gold">✎</span><span><strong>Inserção manual</strong><small>Preencha os dados diretamente no formulário.</small></span><span class="entry-arrow">✓</span></button></div>
-        <div class="form-grid"><label class="field full"><span>Nome do jovem</span><span class="input-wrap"><span class="input-icon">♙</span><input id="youth-name" autocomplete="name" placeholder="Ex.: Ana Silva" /></span></label><label class="field"><span>Ramo</span><span class="input-wrap"><span class="input-icon">⌖</span><select id="branch"><option>Lobinho</option><option selected>Escoteiro</option><option>Sênior</option><option>Pioneiro</option></select><span class="select-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg></span></span></label><label class="field"><span>Matilha / Patrulha</span><span class="input-wrap"><span class="input-icon">⚑</span><input id="patrol" placeholder="Ex.: Águia" /></span></label></div>
-        <div class="privacy-note"><span>ⓘ</span><span>Os dados são utilizados apenas durante esta conversão e não são enviados para servidores externos.</span></div><div class="actions end"><a class="button primary" id="next-data" href="especialidades.html">Continuar para requisitos <span>→</span></a></div></article></section>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="3"/>
+            <path d="M16 8.5v17.8M9 12h14M11 22.5c-4.4-.8-7.2-4-7.2-8.2l4.6 3.2m12.6 5c4.4-.8 7.2-4 7.2-8.2l-4.6 3.2"/>
+          </svg>
+        </div>
+        <div class="brand-title">Conversor do Programa Educativo</div>
+        <span class="edition">UEB 2026</span>
+      </div>
+    </header>
+    <main class="page-shell">
+      <nav class="stepper" aria-label="Progresso da conversão" id="stepper"></nav>
+      <section id="screen" aria-live="polite">
+        <article class="panel page-dados">
+            <div class="card-heading">
+              <span class="heading-icon">♟</span>
+              <div>
+                <span class="eyebrow">ETAPA 1</span>
+                <h1>Inserção manual</h1>
+                <p>Informe os dados básicos do jovem para iniciar a conversão.</p>
+              </div>
+            </div>
+          <div class="entry-options">
+            <button class="entry-card selected" id="manual-button">
+              <span class="entry-icon gold">✎</span>
+              <span><strong>Inserção manual</strong><small>Preencha os dados diretamente no formulário.</small></span>
+              <span class="entry-arrow">✓</span>
+            </button>
+          </div>
+          <div class="form-grid">
+            <label class="field full">
+              <span>Nome do jovem</span>
+              <span class="input-wrap"><span class="input-icon">♙</span>
+              <input id="youth-name" autocomplete="name" placeholder="Ex.: Ana Silva" /></span>
+            </label>
+            <label class="field">
+              <span>Ramo</span>
+              <span class="input-wrap">
+                <span class="input-icon">⌖</span>
+                <select id="branch">
+                  <option>Lobinho</option>
+                  <option selected>Escoteiro</option>
+                  <option>Sênior</option>
+                  <option>Pioneiro</option>
+                </select>
+                <span class="select-caret" aria-hidden="true">
+                  <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+                </span>
+              </span>
+            </label>
+            <label class="field">
+              <span>Matilha / Patrulha</span>
+              <span class="input-wrap">
+                <span class="input-icon">⚑</span>
+                <input id="patrol" placeholder="Ex.: Águia" />
+              </span>
+            </label>
+          </div>
+          <div class="privacy-note">
+            <span>ⓘ</span>
+            <span>Os dados são utilizados apenas durante esta conversão e não são enviados para servidores externos.</span>
+          </div>
+          <div class="actions end">
+            <a class="button primary" id="next-data" href="especialidades.html">Continuar para requisitos 
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      </section>
       <footer class="site-footer"><span>⚓</span><span>Grupo Escoteiro do Mar Almirante Tamandaré • 61º/SC</span><span class="footer-motto">Sempre Alerta para Servir</span></footer>
     </main>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>

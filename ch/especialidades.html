@@ -1,13 +1,58 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#102238" /><title>Especialidades · Conversor UEB 2026</title>
-    <link rel="stylesheet" href="styles/global.css" /><link rel="stylesheet" href="styles/especialidades.css" />
-    <script src="data.js" defer></script><script src="pages/shared.js" defer></script><script src="pages/especialidades.js" defer></script><script src="app.js" defer></script>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102238" />
+
+    <title>Especialidades · Conversor UEB 2026</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/especialidades.css" />
+
+    <script src="data.js" defer></script><script src="pages/shared.js" defer></script>
+    <script src="pages/especialidades.js" defer></script>
+    <script src="app.js" defer></script>
+    
   </head>
-  <body data-page="especialidades"><header class="site-header"><div class="header-inner"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="3"/><path d="M16 8.5v17.8M9 12h14M11 22.5c-4.4-.8-7.2-4-7.2-8.2l4.6 3.2m12.6 5c4.4-.8 7.2-4 7.2-8.2l-4.6 3.2"/></svg></div><div class="brand-title">Conversor do Programa Educativo</div><span class="edition">UEB 2026</span></div></header>
-    <main class="page-shell"><nav class="stepper" aria-label="Progresso da conversão" id="stepper"></nav><section id="screen" aria-live="polite"><article class="panel page-especialidades"><div class="card-heading"><span class="heading-icon">✦</span><div><span class="eyebrow">ETAPA 2</span><h1>Especialidades</h1><p>Pesquise e adicione as áreas conquistadas no programa anterior.</p></div></div>
-      <div id="specialty-api-error" class="api-error" hidden></div><div id="specialty-picker"></div><div class="selected-label">SELECIONADAS <b id="specialty-count">0</b></div><div class="chips" id="specialty-chips"></div>
-      <div class="section-title"><h2>Requisitos do programa antigo</h2><p>Marque somente os itens que já foram cumpridos pelo jovem.</p><span class="count-pill" id="specialty-progress">0 cumpridos</span></div><div id="specialty-requirements"></div>
-      <div class="actions"><a class="button secondary" href="index.html">← Voltar</a><a class="button primary" id="next-specialty" href="resultado.html">Calcular aproveitamento <span>→</span></a></div></article></section>
+  <body data-page="especialidades">
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <circle cx="16" cy="5.5" r="3"/>
+            <path d="M16 8.5v17.8M9 12h14M11 22.5c-4.4-.8-7.2-4-7.2-8.2l4.6 3.2m12.6 5c4.4-.8 7.2-4 7.2-8.2l-4.6 3.2"/>
+          </svg>
+        </div>
+        <div class="brand-title">Conversor do Programa Educativo</div>
+        <span class="edition">UEB 2026</span></div></header>
+    <main class="page-shell">
+      <nav class="stepper" aria-label="Progresso da conversão" id="stepper"></nav>
+      <section id="screen" aria-live="polite">
+        <article class="panel page-especialidades">
+          <div class="card-heading">
+            <span class="heading-icon">✦</span>
+            <div>
+              <span class="eyebrow">ETAPA 2</span>
+              <h1>Especialidades</h1>
+              <p>Pesquise e adicione as áreas conquistadas no programa anterior.</p>
+            </div>
+          </div>
+      <div id="specialty-api-error" class="api-error" hidden></div>
+      <div id="specialty-picker"></div>
+      <div class="selected-label">SELECIONADAS 
+        <b id="specialty-count">0</b>
+      </div>
+      <div class="chips" id="specialty-chips"></div>
+      <div class="section-title">
+        <h2>Requisitos do programa antigo</h2>
+        <p>Marque somente os itens que já foram cumpridos pelo jovem.</p>
+        <span class="count-pill" id="specialty-progress">0 cumpridos</span>
+      </div>
+      <div id="specialty-requirements"></div>
+      <div class="actions">
+        <a class="button secondary" href="index.html">← Voltar</a>
+        <a class="button primary" id="next-specialty" href="resultado.html">Calcular aproveitamento <span>→</span></a>
+      </div></article>
+    </section>
       <footer class="site-footer"><span>⚓</span><span>Grupo Escoteiro do Mar Almirante Tamandaré • 61º/SC</span><span class="footer-motto">Sempre Alerta para Servir</span></footer></main><div id="toast" class="toast" role="status" aria-live="polite"></div></body>
 </html>

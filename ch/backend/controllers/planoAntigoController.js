@@ -1,48 +1,21 @@
-const PlanoAntigo = require("../models/PlanoAntigo");
+import {getPlanoAntigo} from "../models/PlanoAntigo.js"
 
-function escapeRegex(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const planosAntigos = await getPlanoAntigo();
+
+async function buscarPorNome(nome) {
+    return planosAntigos.find(p => p.especialidade === nome);
 }
 
-async function listarEspecialidades(req, res, next) {
-  try {
-    const filtro = {};
-    const busca = String(req.query.busca || "").trim();
-    const ramo = String(req.query.ramo || "").trim();
-
-    if (busca) filtro.especialidade = { $regex: escapeRegex(busca), $options: "i" };
-    if (ramo) filtro.$or = [{ ramo }, { Ramo: ramo }];
-
-    const documentos = await PlanoAntigo.find(filtro)
-      .select({ especialidade: 1, ramo: 1, Ramo: 1 })
-      .sort({ especialidade: 1 })
-      .lean();
-
-    const items = documentos.map(documento => ({
-      _id: documento._id,
-      especialidade: documento.especialidade,
-      ramo: documento.ramo || documento.Ramo || ""
-    }));
-
-    res.json({ total: items.length, items });
-  } catch (error) {
-    next(error);
-  }
-}
-
-async function obterEspecialidade(req, res, next) {
-  try {
-    const nome = String(req.params.nome || "").trim();
-    const documento = await PlanoAntigo.findOne({ especialidade: nome }).lean();
-
-    if (!documento) {
-      return res.status(404).json({ error: "Especialidade não encontrada no plano antigo." });
+export const controllerGetPlanoAntigoNome = async(req, res) => {
+    const plano = await buscarPorNome(req.params.nome);
+    if(!plano){
+        return res.status(404).json({error: "plano antigo não encontrado"});
     }
-
-    res.json({ item: documento });
-  } catch (error) {
-    next(error);
-  }
+    return res.status(200).json(plano);
 }
 
-module.exports = { listarEspecialidades, obterEspecialidade };
+export const controllerGetPlanoAntigo = async (req, res) => {
+    const planos = await getPlanoAntigo();
+    res.status(200).json(planos);
+}

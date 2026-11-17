@@ -1,9 +1,15 @@
-const express = require("express");
-const { listarEspecialidades, obterEspecialidade } = require("../controllers/planoAntigoController");
+import {
+    controllerGetPlanoAntigo,
+    controllerGetPlanoAntigoNome
+    }
+   from "../controllers/planoAntigoController.js";
 
-const router = express.Router();
 
-router.get("/especialidades", listarEspecialidades);
-router.get("/especialidades/:nome", obterEspecialidade);
+const getPlanoAntigoRoutes = (app) => {
+    app.get ("/plano_antigo", controllerGetPlanoAntigo);
+    app.get("/plano_antigo/:nome", controllerGetPlanoAntigoNome);
+    
+}
 
-module.exports = router;
+
+export default getPlanoAntigoRoutes;

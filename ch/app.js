@@ -47,11 +47,11 @@
     element.hidden = false;
   }
   async function loadSpecialtyCatalog() {
-    const payload = await apiGet("/api/plano-antigo/especialidades");
-    data.specialties = payload.items.map(item => ({
+    const documents = await apiGet("/plano_antigo");
+    data.specialties = documents.map(item => ({
       name: item.especialidade,
-      area: item.ramo,
-      icon: shared.iconForBranch(item.ramo),
+      area: item.ramo || item.Ramo || "",
+      icon: shared.iconForBranch(item.ramo || item.Ramo || ""),
       requirements: []
     }));
     const availableNames = new Set(data.specialties.map(item => item.name));
@@ -63,8 +63,7 @@
     if (missing.length) toast("Algumas especialidades salvas não existem mais no catálogo do banco.");
   }
   async function loadSpecialtyDetails(name) {
-    const payload = await apiGet(`/api/plano-antigo/especialidades/${encodeURIComponent(name)}`);
-    const document = payload.item;
+    const document = await apiGet(`/plano_antigo/${encodeURIComponent(name)}`);
     const specialty = {
       name: document.especialidade,
       area: document.ramo || document.Ramo || "",
