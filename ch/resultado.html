@@ -43,7 +43,7 @@
 
           <div class="result-heading">
             <div>
-              <h1>Calculadora Dinâmica de Aproveitamento</h1>
+              <h1>Resultado da conversão</h1>
               <p class="result-person" id="result-person"></p>
             </div>
 
@@ -53,33 +53,10 @@
             </div>
           </div>
 
-          <section class="score-card">
-            <div class="score-ring" id="score-ring">
-              <div>
-                <strong>
-                  <span id="score-percent">0</span>
-                  <small>%</small>
-                </strong>
-              </div>
-            </div>
-
-            <div class="score-copy">
-              <span class="eyebrow">APROVEITAMENTO GERAL</span>
-              <h2 id="score-label">Conversão em andamento</h2>
-              <p>Baseado nos requisitos marcados do programa anterior.</p>
-
-              <div class="score-scale">
-                <span>INÍCIO</span>
-                <i><b id="score-bar"></b></i>
-                <span>APROVEITAMENTO INTEGRAL</span>
-              </div>
-            </div>
-          </section>
-
           <div class="verdict">
             <span class="verdict-icon">⌖</span>
             <div>
-              <b>Parecer automático</b>
+              <b>Análise por métricas textuais</b>
               <p id="verdict-text"></p>
             </div>
           </div>
@@ -93,28 +70,21 @@
 
             <div class="stat approved">
               <span class="stat-icon">✓</span>
-              <b id="direct-count">0</b>
-              <small>VALIDADOS (APROVADOS)</small>
+              <b id="suggestion-count">0</b>
+              <small>SUGESTÕES DE VALIDAÇÃO</small>
             </div>
 
             <div class="stat pending">
               <span class="stat-icon">◷</span>
               <b id="pending-count">0</b>
-              <small>PRÁTICA / PENDENTE</small>
-            </div>
-
-            <div class="stat council">
-              <span class="stat-icon">⚑</span>
-              <b id="council-count">0</b>
-              <small>CONSELHO DE SEÇÃO</small>
+              <small>SEM EVIDÊNCIA SUFICIENTE</small>
             </div>
           </div>
 
           <div class="section-title result-title">
-            <h2>Classificação dos requisitos no novo programa</h2>
+            <h2>Resultado por especialidade do novo plano</h2>
             <p>
-              Confira o que pode ser validado, o que ainda está pendente e o
-              que precisa de parecer do Conselho de Seção.
+              Confira as sugestões de validação e os requisitos sem evidência suficiente, agrupados por especialidade nova.
             </p>
           </div>
 
@@ -125,7 +95,12 @@
             <a class="button secondary" id="result-back" href="especialidades.html">
               ← Voltar às especialidades
             </a>
-            <button class="button secondary" id="clear">↻ Limpar</button>
+            <div class="result-action-group">
+              <button class="button secondary" id="clear">↻ Limpar</button>
+              <button class="button primary" id="download-pdf" type="button">
+                ↓ Baixar resultado em PDF
+              </button>
+            </div>
           </div>
         </article>
       </section>

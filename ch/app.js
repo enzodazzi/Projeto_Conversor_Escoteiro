@@ -23,6 +23,7 @@
     resultado: FEATURES.progression ? 4 : 3
   }[page] || 1;
   let specialtyCatalogLoaded = false;
+  let conversionReport = null;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const requirementKey = (group, item, index) => `${group}:${item}:${index}`;
@@ -30,12 +31,23 @@
   const requirementDefaults = (group, item, index) => group === "specialty" ? false : item === "Trilha" && index < 2;
   const context = {
     data, state, escapeHtml: shared.escapeHtml, picker: shared.picker, requirements: shared.requirements,
-    isChecked, defaults: requirementDefaults, getResults
+    isChecked, defaults: requirementDefaults, getResults,
+    getConversionReport: () => conversionReport
   };
 
   function save() { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   async function apiGet(url) {
     const response = await fetch(url);
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || `Falha na API (${response.status}).`);
+    return payload;
+  }
+  async function apiPost(url, body) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error || `Falha na API (${response.status}).`);
     return payload;
@@ -69,6 +81,7 @@
       area: document.ramo || document.Ramo || "",
       icon: shared.iconForBranch(document.ramo || document.Ramo || ""),
       requirements: (document.requisitos || []).map(requirement => ({
+        numero: Number(requirement.numero),
         text: requirement.descricao,
         code: `PA-${String(requirement.numero).padStart(2, "0")}`,
         result: "council",
@@ -79,6 +92,17 @@
     if (index === -1) data.specialties.push(specialty);
     else data.specialties[index] = specialty;
     return specialty;
+  }
+  function buildConversionInput() {
+    const especialidades = data.specialties
+      .filter(item => state.selectedSpecialties.includes(item.name))
+      .map(item => ({
+        nome: item.name,
+        requisitosCumpridos: item.requirements
+          .filter((_, index) => isChecked("specialty", item.name, index, false))
+          .map(requirement => requirement.numero)
+      }));
+    return { especialidades };
   }
   function toast(message) {
     const element = $("#toast");
@@ -236,10 +260,18 @@
     if (["especialidades", "resultado"].includes(page)) {
       try {
         await loadSpecialtyCatalog();
+        if (page === "resultado") {
+          conversionReport = await apiPost(
+            "/api/conversao/especialidades",
+            buildConversionInput()
+          );
+        }
       } catch (error) {
-        const errorMessage = "Não foi possível carregar as especialidades. Inicie o servidor e confira a conexão MongoDB configurada no .env.";
+        const errorMessage = page === "resultado"
+          ? "Não foi possível gerar o relatório. Confira o servidor e a conexão com o MongoDB."
+          : "Não foi possível carregar as especialidades. Inicie o servidor e confira a conexão MongoDB configurada no .env.";
         showApiError(page === "especialidades" ? "#specialty-api-error" : "#result-api-error", errorMessage);
-        console.error("Falha ao consultar o catálogo do plano antigo:", error.message);
+        console.error("Falha ao carregar ou analisar as especialidades:", error.message);
       }
     }
     if (["especialidades", "progressao"].includes(page)) updateSelectionPage();
