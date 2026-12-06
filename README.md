@@ -68,7 +68,7 @@ O projeto não utiliza script de *seed* automatizado (`npm run seed`), pois cons
 
 1. Crie o banco de dados **`especialidades`**.
 2. Crie as coleções **`plano_antigo`** e **`plano_novo_1`**.
-3. Importe os documentos JSON de cada plano seguindo a estrutura abaixo:
+3. Importe os arquivos de exemplo disponíveis na pasta `database/` (`database/plano_antigo.sample.json` e `database/plano_novo_1.sample.json`) para suas respectivas coleções via MongoDB Compass ou `mongoimport`, seguindo a estrutura abaixo:
    ```json
    {
      "especialidade": "Marinharia",
