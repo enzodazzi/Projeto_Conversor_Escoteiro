@@ -88,4 +88,4 @@ Não se aplica. A aplicação não possui sistema de autenticação ou login; os
 
 ## Link do deploy (produção)
 
-- **Aplicação:** `<LINK_DO_DEPLOY>`
+- **Aplicação:** `https://projeto-conversor-escoteiro.onrender.com/index.html`
