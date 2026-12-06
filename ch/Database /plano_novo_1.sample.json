@@ -1,0 +1,38 @@
+[
+  {
+    "especialidade": "Marinharia",
+    "ramo": "Habilidades Escoteiras",
+    "requisitos": [
+      {
+        "numero": 1,
+        "descricao": "Confeccionar e aplicar nós e voltas marinheiras em atividades práticas de embarcação e ancoragem."
+      },
+      {
+        "numero": 2,
+        "descricao": "Identificar a estrutura básica de uma embarcação e realizar manobras seguras de atracação."
+      },
+      {
+        "numero": 3,
+        "descricao": "Aplicar procedimentos de segurança aquática e utilização adequada de equipamentos individuais de flutuação."
+      }
+    ]
+  },
+  {
+    "especialidade": "Primeiros Socorros",
+    "ramo": "Serviços",
+    "requisitos": [
+      {
+        "numero": 1,
+        "descricao": "Realizar a limpeza e proteção de ferimentos superficiais e queimaduras de primeiro grau."
+      },
+      {
+        "numero": 2,
+        "descricao": "Demonstrar o atendimento inicial em situações de mal súbito, desmaio e sangramento nasal."
+      },
+      {
+        "numero": 3,
+        "descricao": "Organizar e manter atualizado um kit de primeiros socorros para acampamentos e jornadas."
+      }
+    ]
+  }
+]
