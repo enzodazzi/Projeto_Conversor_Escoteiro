@@ -2,7 +2,7 @@ import 'dotenv/config';
 import express from "express";
 import getPlanoAntigoRoutes from "./routes/planoAntigoRoutes.js";
 import getPlanoNovo1Routes from "./routes/planoNovo1Routes.js";
-import registrarConversaoEspecialidadesRoutes from "./conversor/routes.js";
+import registrarConversor2Routes from "./conversor2/routes.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,7 +14,7 @@ app.use(express.static(projectRoot));
 
 getPlanoAntigoRoutes(app);
 getPlanoNovo1Routes(app);
-registrarConversaoEspecialidadesRoutes(app);
+registrarConversor2Routes(app);
 
 app.get("/api" , (req, res) => {
    res.status(200).send(

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102238" />
+    <meta name="description" content="Tela experimental para revisar sugestões e treinar o Conversor 2.0." />
+    <title>Treinamento · Conversor 2.0</title>
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/treinamento.css" />
+    <script src="pages/treinamento.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="5.5" r="3"/><path d="M16 8.5v17.8M9 12h14M11 22.5c-4.4-.8-7.2-4-7.2-8.2l4.6 3.2m12.6 5c4.4-.8 7.2-4 7.2-8.2l-4.6 3.2"/></svg></div>
+        <div class="brand-title">Conversor do Programa Educativo</div>
+        <span class="edition">CONVERSOR 2.0 · EXPERIMENTAL</span>
+      </div>
+    </header>
+    <main class="page-shell training-shell">
+      <article class="panel training-panel">
+        <div class="card-heading">
+          <span class="heading-icon">⌘</span>
+          <div>
+            <span class="eyebrow">AMBIENTE DE TREINAMENTO</span>
+            <h1>Revise sugestões para ensinar o Conversor 2.0</h1>
+            <p>O sistema compara os requisitos marcados do plano antigo com o plano novo. Revise as evidências e classifique cada sugestão; nenhuma marcação valida um requisito automaticamente.</p>
+          </div>
+        </div>
+
+        <div class="training-notice" id="model-status" role="status">Carregando o estado do modelo…</div>
+        <div id="training-error" class="api-error" hidden></div>
+
+        <section class="training-section">
+          <div class="training-section-heading">
+            <div><span class="eyebrow">1 · EVIDÊNCIAS ANTIGAS</span><h2>Requisitos realizados</h2></div>
+            <label class="add-specialty">Adicionar especialidade
+              <span><select id="specialty-select"><option value="">Carregando catálogo…</option></select><button class="button secondary" id="add-specialty" type="button">Adicionar</button></span>
+            </label>
+          </div>
+          <p class="helper-text">A seleção inicial reaproveita as especialidades e os requisitos marcados na etapa anterior. Você pode ajustar a seleção aqui.</p>
+          <div id="marked-requirements" class="marked-requirements"><p class="group-empty">Carregando especialidades…</p></div>
+          <div class="training-actions"><button class="button primary" id="analyze" type="button">Gerar sugestões <span>→</span></button><span id="marked-count" class="muted">0 requisitos marcados</span></div>
+        </section>
+
+        <section class="training-section">
+          <div class="training-section-heading">
+            <div><span class="eyebrow">2 · REVISÃO HUMANA</span><h2>Sugestões para classificar</h2></div>
+            <span id="candidate-count" class="count-pill">0 sugestões</span>
+          </div>
+          <p class="helper-text">As sugestões são ordenadas por semelhanças de texto e podem incluir relações menos óbvias. A melhor evidência vem marcada; marque outras apenas se também ajudarem a sustentar a sugestão. Revise o conteúdo antes de classificar: isso não valida requisitos automaticamente. Suas avaliações serão guardadas no MongoDB para treinar o classificador.</p>
+          <div id="suggestions" class="training-suggestions"><p class="group-empty">Marque requisitos antigos e gere sugestões para começar.</p></div>
+        </section>
+
+        <div class="actions">
+          <a class="button secondary" href="especialidades.html">← Voltar às especialidades</a>
+          <a class="button secondary" href="resultado.html">Ver resultado atual</a>
+        </div>
+      </article>
+      <footer class="site-footer"><span>⚓</span><span>Grupo Escoteiro do Mar Almirante Tamandaré • 61º/SC</span><span class="footer-motto">Ambiente experimental</span></footer>
+    </main>
+  </body>
+</html>

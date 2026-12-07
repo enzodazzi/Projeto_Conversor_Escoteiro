@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Front-end e API para consulta das especialidades do plano antigo.",
+  "description": "Aplicação web para conversão de requisitos com o Conversor 2.0.",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
-    "dev": "node --watch backend/server.js"
+    "dev": "node --watch backend/server.js",
+    "test:conversor2": "node --test backend/conversor2/conversor2.test.js"
   },
   "engines": {
     "node": ">=20.19.0"

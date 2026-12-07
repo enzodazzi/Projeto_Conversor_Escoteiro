@@ -63,7 +63,7 @@ window.ConverterPages.resultado = ctx => {
     }
     return `<section class="result-group ${group.css}"><div class="group-heading"><span>${group.icon}</span><div><h3>${group.title}</h3><p>${group.description}</p></div><b>${group.count}</b></div>${content}</section>`;
   };
-  const verdict = "As sugestões são geradas por métricas textuais e precisam ser avaliadas pelo chefe antes da validação.";
+  const verdict = "O Conversor 2.0 usa as avaliações humanas salvas e a comparação textual para sugerir requisitos. Revise cada evidência antes de decidir; o sistema não valida requisitos automaticamente.";
   document.querySelector("#verdict-text").textContent = verdict;
   document.querySelector("#total-count").textContent = total;
   document.querySelector("#suggestion-count").textContent = counts.suggestions;

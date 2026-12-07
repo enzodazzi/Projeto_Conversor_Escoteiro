@@ -262,7 +262,7 @@
         await loadSpecialtyCatalog();
         if (page === "resultado") {
           conversionReport = await apiPost(
-            "/api/conversao/especialidades",
+            "/api/conversor2/conversao",
             buildConversionInput()
           );
         }
