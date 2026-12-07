@@ -9,7 +9,11 @@
   let saved = {};
   try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}"); } catch { saved = {}; }
   const state = { ...defaultsState, ...saved };
-  const data = window.CONVERTER_DATA;
+  // O catálogo de especialidades vem do MongoDB; o antigo data.js foi removido.
+  // Inicializa o estado local para que a tela continue sendo renderizada sem esse arquivo.
+  const data = window.CONVERTER_DATA || { specialties: [], progressions: {} };
+  data.progressions ||= {};
+  window.CONVERTER_DATA = data;
   data.specialties = [];
   const shared = window.ConverterShared;
   const page = document.body.dataset.page;
@@ -32,7 +36,9 @@
   const context = {
     data, state, escapeHtml: shared.escapeHtml, picker: shared.picker, requirements: shared.requirements,
     isChecked, defaults: requirementDefaults, getResults,
-    getConversionReport: () => conversionReport
+    getConversionReport: () => conversionReport,
+    getSelectedOldRequirementCount: () => buildConversionInput().especialidades
+      .reduce((total, item) => total + item.requisitosCumpridos.length, 0)
   };
 
   function save() { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -60,6 +66,12 @@
   }
   async function loadSpecialtyCatalog() {
     const documents = await apiGet("/plano_antigo");
+    if (!Array.isArray(documents)) {
+      throw new Error('A rota /plano_antigo não retornou uma lista válida.');
+    }
+    if (documents.length === 0) {
+      throw new Error('A coleção plano_antigo foi consultada, mas não retornou especialidades. Confira o banco e o nome da coleção no MongoDB.');
+    }
     data.specialties = documents.map(item => ({
       name: item.especialidade,
       area: item.ramo || item.Ramo || "",
@@ -268,8 +280,8 @@
         }
       } catch (error) {
         const errorMessage = page === "resultado"
-          ? "Não foi possível gerar o relatório. Confira o servidor e a conexão com o MongoDB."
-          : "Não foi possível carregar as especialidades. Inicie o servidor e confira a conexão MongoDB configurada no .env.";
+          ? `Não foi possível gerar o relatório. Confira o servidor e a conexão com o MongoDB. ${error.message}`
+          : `Não foi possível carregar as especialidades. Inicie o servidor e confira a conexão MongoDB configurada no .env. ${error.message}`;
         showApiError(page === "especialidades" ? "#specialty-api-error" : "#result-api-error", errorMessage);
         console.error("Falha ao carregar ou analisar as especialidades:", error.message);
       }
